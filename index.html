@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>機械資訊投稿・兩版對照</title>
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&family=LXGW+WenKai+TC&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+.home{position:relative;z-index:1;height:100dvh;display:flex;flex-direction:column;gap:clamp(6px,1.4vh,16px);padding:clamp(8px,1.6vh,20px) clamp(12px,2.4vw,40px);max-width:1680px;margin:0 auto}
+.bar{flex:none;display:flex;align-items:center;gap:10px}
+.bar .go{margin-left:auto;font-weight:800;color:#111;background:var(--gold);border-radius:999px;padding:.25em 1em;font-size:13px;white-space:nowrap;box-shadow:0 0 16px rgba(242,204,107,.5)}
+.hero{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:clamp(6px,1.4vh,18px)}
+.eyebrow{font-size:12px;color:var(--gold2);font-weight:800;letter-spacing:.1em}
+.hl h1{font-weight:900;line-height:1.08;font-size:clamp(30px,5.2vh + 2.4vw,104px);letter-spacing:-.01em}
+.hl h1 span{color:var(--gold2);text-shadow:0 0 28px rgba(242,204,107,.55)}
+.sub{font-family:"LXGW WenKai TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;font-size:clamp(13px,1.5vh + .4vw,20px);color:var(--tx);margin-top:.3em}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:clamp(6px,1.2vh,16px)}
+.num{border:1px solid var(--ln);border-radius:14px;background:rgba(23,26,33,.8);padding:6px 10px;min-width:0}
+.num b{display:block;font-family:Inter,sans-serif;font-weight:800;font-size:clamp(24px,3.4vh + 1.2vw,60px);line-height:1.05;color:var(--gold2);white-space:nowrap}
+.num b small{font-size:max(12px,.5em);color:var(--tx);font-weight:800}
+.num span{font-size:12px;color:var(--tx);display:block;line-height:1.4}
+.num.lnk{border-color:var(--gold);box-shadow:0 0 16px rgba(212,167,58,.25)}
+.hrz{min-height:0;display:flex;flex-direction:column;gap:clamp(6px,1.2vh,14px)}
+.board{position:relative;display:flex;gap:6px;align-items:flex-end;border:1px solid var(--ln);border-radius:16px;background:rgba(18,20,26,.8);padding:14px 10px 10px}
+.board::before{content:"";position:absolute;left:10px;right:10px;top:6px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent)}
+.rowlab{display:grid;grid-template-rows:repeat(2,clamp(18px,3.4vh,34px));gap:4px;font-size:12px;font-weight:800;color:var(--mut);align-items:center;white-space:nowrap}
+.rowlab{flex:none}
+.grp{flex:1 1 0;display:flex;flex-direction:column;gap:4px;min-width:0;border-radius:10px;padding:3px;text-align:left}
+.scs{display:flex;gap:6px;min-width:0}
+.sc{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px}
+.sc small{font:800 12px/1.2 Inter,"Noto Sans TC",sans-serif;color:var(--mut);white-space:nowrap}
+.grp:hover,.grp:focus-visible{background:rgba(212,167,58,.14);outline:1px solid var(--gold)}
+.grp .gh{display:flex;align-items:center;gap:5px;font-weight:900;font-size:clamp(12px,.5vw + 9px,16px);white-space:nowrap}
+.grp .gh i{font-style:normal;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:var(--navy);color:var(--gold2);box-shadow:0 0 0 1px var(--gold) inset;font-size:12px;flex:none}
+.grp .gh em{font-style:normal;font-weight:500;font-size:12px;color:var(--mut)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;height:clamp(18px,3.4vh,34px)}
+.cell{border-radius:5px;border:1.5px solid var(--todo);min-width:8px;position:relative}
+.cell.ok{background:var(--ok);border-color:var(--ok)}
+.cell.part{border-color:var(--part);background:repeating-linear-gradient(135deg,var(--part) 0 4px,transparent 4px 8px)}
+.cell.done::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#06280f;box-shadow:0 0 0 2px #fff}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--tx);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend .cell{display:inline-block;width:14px;height:14px}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.acts .open{display:none;font-weight:800;border:1.5px solid var(--gold);color:var(--gold2);border-radius:12px;padding:0 1em;height:44px;font-size:13px;white-space:nowrap}
+div.todo{min-height:0;border:1px solid var(--ln);border-radius:16px;background:rgba(18,20,26,.85);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.todo h2{font-size:clamp(13px,.4vw + 10px,17px);font-weight:900;display:flex;align-items:center;gap:10px}
+.todo h2 small{font-weight:500;color:var(--mut);font-size:12px}
+.todo h2 .cp{margin-left:auto}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;list-style:none;margin:0;padding:0}
+.tl li{display:flex;align-items:center;gap:6px;min-width:0;font-size:clamp(12px,1.3vh + .25vw,15px)}
+.tl label{display:flex;align-items:center;gap:6px;min-width:0;cursor:pointer;flex:1}
+.tl input{width:18px;height:18px;accent-color:#d4a73a;flex:none}
+.tl .tx{min-width:0}
+.tl li.on .tx{text-decoration:line-through;color:var(--mut)}
+.donel{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut);margin:0;min-width:0}
+.donel .dn{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ok)}
+.donel a{color:var(--ok);text-decoration:underline;text-underline-offset:3px}
+.tag.ok{border-color:var(--ok);color:var(--ok)}
+.tl a{color:var(--gold2);font-weight:800;flex:none;padding:0 4px}
+.tag.need{border-color:var(--part);color:var(--part)}
+.pop{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.66);padding:12px}
+.pop.on{display:flex}
+.sheet{width:min(720px,100%);max-height:100%;background:#14171d;border:1px solid var(--gold);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 40px rgba(212,167,58,.25)}
+.sheet h2{font-size:16px;font-weight:900;display:flex;align-items:center;gap:8px}
+.sheet h2 button{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--ln);font-size:16px}
+.pl{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.pl a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 8px;align-items:center;border:1px solid var(--ln);border-radius:10px;padding:6px 10px;background:var(--pn)}
+.pl a:hover{border-color:var(--gold)}
+.pl b{font-weight:900;font-size:13px}
+.pl .lm{display:flex;gap:4px;align-items:center}
+.pl small{grid-column:1/-1;font-size:12px;color:var(--mut);line-height:1.4}
+
+@media (min-width:900px) and (min-height:501px){
+  .hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,56px)}
+  .hrz{justify-content:center}
+}
+@media (min-width:900px) and (max-width:1299px){.grp .gh em{display:none}}
+.grp[data-st="3"] .gh em,.grp[data-st="4"] .gh em{display:none}
+@media (max-width:899px){.sc small{display:none}.scs{gap:6px}.pl small{display:none}.pl a{padding:5px 8px}.pl b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (min-width:900px) and (min-height:501px){.pl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media (max-width:899px){
+  .acts .open{display:inline-flex;align-items:center}
+  .hrz>.todo{display:none}
+  .grp .gh em{display:none}
+  .board{grid-template-columns:auto repeat(6,minmax(0,1fr));gap:3px;padding:14px 6px 8px}
+  .grp{padding:2px}
+  .grp .gh{justify-content:center;gap:3px}
+  .grp .gh b{display:none}
+  .row{gap:2px}
+  .cell{min-width:0;border-radius:3px}
+  .sheet .tl{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:899px) and (min-height:501px){.grp .gh b{display:inline;font-size:13px}.grp .gh{flex-direction:column;gap:2px}
+  .hero{grid-template-rows:auto auto;align-content:space-evenly}
+  .row{height:clamp(30px,8vh,72px)}.rowlab{grid-template-rows:repeat(2,clamp(30px,8vh,72px))}
+  .board{padding:18px 8px 12px}.legend{font-size:13px}.acts .open{height:48px;font-size:15px;flex:1;justify-content:center}}
+
+@media (max-height:500px) and (orientation:landscape){
+  .home{padding:6px 10px;gap:4px}
+  .hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:12px}
+  .hl h1{font-size:clamp(24px,9vh,40px)}
+  .sub{font-size:12px}
+  .num b{font-size:22px}
+  .acts .open{display:inline-flex;align-items:center}
+  .hrz>.todo{display:none}
+  .grp .gh em{display:none}
+  .grp .gh b{display:inline;font-size:12px}
+  .sheet .tl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet{padding:8px 10px;gap:4px}
+  .pl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pl small{display:none}
+}
+</style>
+</head>
+<body data-g="1">
+<div class="scene"></div>
+<canvas id="dust"></canvas>
+<div class="home">
+  <header class="bar"><span class="logo" id="logo"></span><a class="go" href="content.html#p1-0-0">逐格對照 →</a></header>
+  <section class="hero">
+    <div class="hl">
+      <div class="eyebrow">機械資訊投稿・第二版說明</div>
+      <h1><i id="ncell" style="font-style:normal">24</i> 格都寫到了<br><span id="hl2">4 件想請老師看</span></h1>
+      <p class="sub">三家 AI 的 14 項意見都處理完了：10 項改進第二版，4 項維持原文。</p>
+      <div class="nums">
+        <div class="num"><b>15<small>／15</small></b><span>大綱的編號，兩版都有對應</span></div>
+        <a class="num lnk" id="decnum" href="content.html#p1-0-0"><b><i id="ndec" style="font-style:normal">0</i><small>／<i id="nitem" style="font-style:normal">14</i></small></b><span>三家 AI 的意見，已處理的項數　→</span></a>
+        <div class="num"><b><i id="nchk" style="font-style:normal">0</i><small>／<i id="ncell2" style="font-style:normal">24</i></small></b><span>已經看過的格數</span></div>
+      </div>
+    </div>
+    <div class="hrz">
+      <div class="board" id="board" aria-label="兩版對應狀態，點一章看細節"></div>
+      <div class="legend"><span><i class="cell ok"></i>對上</span><span><i class="cell part"></i>寫了，有待補</span><span><i class="cell"></i>只有骨架</span><span><i class="cell ok done"></i>看過</span><span>編號是章-節-頁，點任何一章看格子</span></div>
+      <div class="acts"><button class="open" id="openTodo">想請老師看　<b id="ntodo2">0</b>／<i id="ntodoN" style="font-style:normal">5</i></button></div>
+      <div class="todo" id="todoBox"></div>
+    </div>
+  </section>
+</div>
+<div class="pop" id="pop" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<script src="data.js"></script>
+<script src="shared.js"></script>
+<script>
+(function(){
+  const C=window.CMP,U=window.U,E=U.esc,cells=U.cells,$=id=>document.getElementById(id);
+  $('logo').innerHTML=U.LOGO+'<span>FLOW CHAIN TECH</span>';
+  let last=null;
+  function board(){
+    $('board').innerHTML='<div class="rowlab"><span>第一版</span><span>第二版</span></div>'+C.chapters.map(ch=>{
+      const n=ch.secs.reduce((a,x)=>a+x.cells.length,0);
+      return '<button class="grp" style="flex-grow:'+n+'" data-st="'+ch.n+'" aria-label="'+E(ch.chap)+' '+E(ch.name)+'，'+n+' 格"><span class="gh"><i>'+ch.n+'</i><b>'+E(ch.name)+'</b><em>'+E(ch.chap)+'</em></span><span class="scs">'+
+        ch.secs.map(sc=>'<span class="sc" style="flex-grow:'+sc.cells.length+'"><small>'+ch.n+'.'+sc.n+'</small>'+
+          '<span class="row">'+sc.cells.map(c=>'<i class="cell '+c.s1+'"></i>').join('')+'</span>'+
+          '<span class="row">'+sc.cells.map(c=>'<i class="cell '+c.s2+(U.state.checked[c.k]?' done':'')+'"></i>').join('')+'</span></span>').join('')+'</span></button>';}).join('');
+    $('ncell').textContent=cells.length;$('ncell2').textContent=cells.length;
+    $('nchk').textContent=cells.filter(c=>U.state.checked[c.k]).length;
+    $('ndec').textContent=U.nDec();$('nitem').textContent=U.items.length;$('decnum').href='content.html#'+U.nextOpen(U.items.length-1).k;
+  }
+  const open=()=>C.todos.map((t,i)=>[t,i]).filter(x=>!x[0].done), doneL=()=>C.todos.filter(t=>t.done);
+  const nTick=()=>open().filter(x=>U.state.todo[x[1]]).length;
+  function todoHtml(){
+    const d=doneL();
+    return '<h2>想請老師看 <small>已看 '+nTick()+'／'+open().length+'</small><span class="cp">'+U.btn('CP','copy','複製清單',true)+'</span></h2><ul class="tl">'+
+      open().map(x=>{const t=x[0],i=x[1];return '<li class="'+(U.state.todo[i]?'on':'')+'"><label><input type="checkbox" data-td="'+i+'"'+(U.state.todo[i]?' checked':'')+'><span class="tag'+(t.t==='補'?' need':'')+'">'+E(t.t)+'</span><span class="tx">'+E(t.b)+'</span></label><a href="content.html#'+t.k+'" aria-label="看這一格">→</a></li>';}).join('')+'</ul>'+
+      (d.length?'<p class="donel"><span class="tag ok">已完成 '+d.length+'</span><span class="dn" title="'+E(d.map(t=>t.done).join('、'))+'">'+E(d.map(t=>t.done).join('、'))+'</span></p>':'');
+  }
+  function todo(){ $('todoBox').innerHTML=todoHtml(); $('ntodo2').textContent=nTick(); $('ntodoN').textContent=open().length; {const nd=open().filter(x=>x[0].t==='補').length,nc=open().length-nd;$('hl2').textContent=nd?nd+' 處待補':(nc?nc+' 件想請老師看':'看完了');} if($('pop').dataset.kind==='todo')$('sheet').innerHTML=sheetHead('想請老師看')+todoHtml().replace(/<h2>[\s\S]*?<\/h2>/,'<div class="acts">'+U.btn('CP','copy','複製清單',true)+'<span class="tag">勾好之後可以複製成文字</span></div>'); }
+  const sheetHead=t=>'<h2>'+E(t)+'<button data-close aria-label="關閉">✕</button></h2>';
+  function openPop(kind,html,from){last=from||document.activeElement;$('pop').dataset.kind=kind;$('sheet').innerHTML=html;$('pop').classList.add('on');const b=$('sheet').querySelector('[data-close]');b&&b.focus();}
+  function closePop(){$('pop').classList.remove('on');$('pop').dataset.kind='';last&&last.focus&&last.focus();}
+  function station(n,from){const ch=C.chapters.find(x=>x.n===n);
+    openPop('st',sheetHead(ch.chap+'　'+ch.name)+'<div class="pl">'+cells.filter(c=>c.ch===ch).map(c=>
+      '<a href="content.html#'+c.k+'"><b>'+E(c.code)+'　'+E(c.title)+'</b><span></span><span class="lm"><i class="lamp '+c.s1+'"></i>→<i class="lamp '+c.s2+'"></i></span><small>'+E(c.lead)+'</small></a>').join('')+'</div>',from);}
+  function copy(){
+    const txt='想請老師看（機械資訊投稿）\n'+C.todos.map((t,i)=>((t.done||U.state.todo[i])?'[x] ':'[ ] ')+t.t+'：'+t.b+(t.done?'（已完成）':'')).join('\n');
+    const ok=()=>U.toast('清單已複製'),no=()=>U.toast('這裡不能自動複製，請手動選取');
+    try{navigator.clipboard.writeText(txt).then(ok,no);}catch(e){no();}
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('[data-st],[data-close],[data-act],#openTodo');
+    if(e.target===$('pop')){closePop();return;}
+    if(!t)return;
+    if(t.dataset.st)station(+t.dataset.st,t);
+    else if(t.hasAttribute('data-close'))closePop();
+    else if(t.dataset.act==='copy')copy();
+    else if(t.id==='openTodo'){openPop('todo','',t);todo();}
+  });
+  document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.td;if(i===undefined)return;if(e.target.checked)U.state.todo[i]=1;else delete U.state.todo[i];U.save();todo();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pop').classList.contains('on'))closePop();});
+  addEventListener('pageshow',()=>{board();});
+  board();todo();U.dust($('dust'));
+})();
+</script>
+</body>
+</html>
